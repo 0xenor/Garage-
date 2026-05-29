@@ -7,9 +7,6 @@ import {
   Phone, ChevronDown, ChevronUp, Clock,
 } from "lucide-react";
 
-/* ══════════════════════════════════════════════
-   DATA — swap images / specs as needed
-══════════════════════════════════════════════ */
 const CAR = {
   name: "Audi Q8",
   brand: "Audi",
@@ -51,9 +48,6 @@ function fmt(n: number) {
   return "$" + n.toLocaleString("en-US");
 }
 
-/* ══════════════════════════════════════════════
-   IMAGE SLIDER
-══════════════════════════════════════════════ */
 function ImageSlider({ images }: { images: string[] }) {
   const [active, setActive]   = useState(0);
   const [fading, setFading]   = useState(false);
@@ -79,7 +73,6 @@ function ImageSlider({ images }: { images: string[] }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
 
-      {/* Main image */}
       <div style={{
         position: "relative",
         borderRadius: 20,
@@ -104,7 +97,6 @@ function ImageSlider({ images }: { images: string[] }) {
           }}
         />
 
-        {/* Prev / Next */}
         {[
           { onClick: prev, Icon: ChevronLeft,  side: "left:  14px" },
           { onClick: next, Icon: ChevronRight, side: "right: 14px" },
@@ -134,7 +126,6 @@ function ImageSlider({ images }: { images: string[] }) {
           </button>
         ))}
 
-        {/* Counter badge */}
         <div style={{
           position: "absolute", bottom: 14, right: 14,
           background: "rgba(0,0,0,0.55)",
@@ -149,7 +140,6 @@ function ImageSlider({ images }: { images: string[] }) {
         </div>
       </div>
 
-      {/* Thumbnails */}
       <div style={{
         display: "flex", gap: 8, overflowX: "auto",
         paddingBottom: 4,
@@ -185,9 +175,6 @@ function ImageSlider({ images }: { images: string[] }) {
   );
 }
 
-/* ══════════════════════════════════════════════
-   SPEC CARD
-══════════════════════════════════════════════ */
 function SpecCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
   return (
     <div style={{
@@ -231,9 +218,7 @@ function SpecCard({ icon, label, value }: { icon: React.ReactNode; label: string
   );
 }
 
-/* ══════════════════════════════════════════════
-   DESCRIPTION with show more/less
-══════════════════════════════════════════════ */
+
 const DESC_LIMIT = 220;
 
 function Description({ text }: { text: string }) {
@@ -283,9 +268,6 @@ function Description({ text }: { text: string }) {
   );
 }
 
-/* ══════════════════════════════════════════════
-   MAIN PAGE
-══════════════════════════════════════════════ */
 export default function CarDetails() {
   const [entered, setEntered] = useState(false);
   useEffect(() => { const t = setTimeout(() => setEntered(true), 60); return () => clearTimeout(t); }, []);
@@ -437,7 +419,6 @@ export default function CarDetails() {
                 </span>
               </div>
 
-              {/* Name */}
               <h1 style={{
                 ...enter(".16s"),
                 fontSize: "clamp(2rem,4.5vw,3rem)",
@@ -450,7 +431,6 @@ export default function CarDetails() {
                 {CAR.name}
               </h1>
 
-              {/* Price */}
               <div style={{
                 ...enter(".2s"),
                 fontSize: "clamp(1.6rem,3.5vw,2.2rem)",
@@ -464,7 +444,6 @@ export default function CarDetails() {
 
               <div className="cd-divider" />
 
-              {/* Description */}
               <p style={{
                 fontSize: 13, fontWeight: 600,
                 color: "rgba(0,0,0,0.38)",
@@ -483,7 +462,6 @@ export default function CarDetails() {
             </div>
           </div>
 
-          {/* ── SPECS ── */}
           <div style={enter(".3s")}>
             <h2 style={{
               fontSize: "clamp(1.2rem,3vw,1.5rem)",
@@ -501,7 +479,6 @@ export default function CarDetails() {
             </div>
           </div>
 
-          {/* ── CTA ── */}
           <div className="cd-cta" style={enter(".38s")}>
             <div>
               <div style={{
