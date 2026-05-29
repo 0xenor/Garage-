@@ -8,9 +8,7 @@ import {
   MessageCircle, Phone, Clock,
 } from "lucide-react";
 
-/* ═══════════════════════════════════════════
-   TYPES
-═══════════════════════════════════════════ */
+
 type CarEntry = {
   id: number; name: string; brand: string; model: string;
   price: number; fuel: string; hp: number; type: string;
@@ -19,9 +17,6 @@ type CarEntry = {
   img: string; images: string[];
 };
 
-/* ═══════════════════════════════════════════
-   DATA
-═══════════════════════════════════════════ */
 const CARS: CarEntry[] = [
   {
     id: 1, name: "Audi RSQ8", brand: "Audi", model: "RSQ8",
@@ -141,9 +136,7 @@ const PRICE_RANGES = [
 
 const fmt = (n: number) => "$" + n.toLocaleString("en-US");
 
-/* ═══════════════════════════════════════════
-   INTERSECTION HOOK
-═══════════════════════════════════════════ */
+
 function useInView(threshold = 0.06) {
   const ref = useRef<HTMLDivElement>(null);
   const [vis, setVis] = useState(false);
@@ -158,9 +151,6 @@ function useInView(threshold = 0.06) {
   return { ref, vis };
 }
 
-/* ═══════════════════════════════════════════
-   IMAGE SLIDER
-═══════════════════════════════════════════ */
 function ImageSlider({ images }: { images: string[] }) {
   const [active, setActive] = useState(0);
   const [fading, setFading] = useState(false);
@@ -181,7 +171,6 @@ function ImageSlider({ images }: { images: string[] }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {/* Main frame */}
       <div style={{
         position: "relative", borderRadius: 16, overflow: "hidden",
         aspectRatio: "16/10", background: "#111",
@@ -196,7 +185,6 @@ function ImageSlider({ images }: { images: string[] }) {
             transition: "opacity .3s ease, transform .3s ease",
           }}
         />
-        {/* Arrows */}
         {([
           { fn: prev, Icon: ChevronLeft,  style: { left: 10 }  },
           { fn: next, Icon: ChevronRight, style: { right: 10 } },
@@ -216,7 +204,6 @@ function ImageSlider({ images }: { images: string[] }) {
             <Icon size={16} strokeWidth={2.2} color="#0d0d0d" />
           </button>
         ))}
-        {/* Counter */}
         <span style={{
           position: "absolute", bottom: 10, right: 10,
           background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)",
@@ -228,7 +215,6 @@ function ImageSlider({ images }: { images: string[] }) {
         </span>
       </div>
 
-      {/* Thumbnails */}
       <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2, scrollbarWidth: "none" }}>
         {images.map((src, i) => (
           <button key={i} onClick={() => go(i, i > active ? 1 : -1)} style={{
@@ -246,9 +232,7 @@ function ImageSlider({ images }: { images: string[] }) {
   );
 }
 
-/* ═══════════════════════════════════════════
-   SPEC CARD
-═══════════════════════════════════════════ */
+
 function SpecCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
   return (
     <div style={{
@@ -274,9 +258,6 @@ function SpecCard({ icon, label, value }: { icon: React.ReactNode; label: string
   );
 }
 
-/* ═══════════════════════════════════════════
-   DESCRIPTION TOGGLE
-═══════════════════════════════════════════ */
 function Description({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const isLong = text.length > 220;
@@ -306,9 +287,6 @@ function Description({ text }: { text: string }) {
   );
 }
 
-/* ═══════════════════════════════════════════
-   FILTER BUTTON
-═══════════════════════════════════════════ */
 function FilterBtn({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
     <button onClick={onClick} style={{
@@ -323,9 +301,6 @@ function FilterBtn({ label, active, onClick }: { label: string; active: boolean;
   );
 }
 
-/* ═══════════════════════════════════════════
-   CAR CARD
-═══════════════════════════════════════════ */
 function CarCard({ car, index, visible, onSelect }: {
   car: CarEntry; index: number; visible: boolean;
   onSelect: (car: CarEntry) => void;
@@ -380,7 +355,6 @@ function CarCard({ car, index, visible, onSelect }: {
           color: "#0d0d0d", letterSpacing: "-.04em", margin: "0 0 11px",
         }}>{fmt(car.price)}</div>
 
-        {/* Mini specs */}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
           {[
             { icon: <Fuel size={11} strokeWidth={1.8} />, label: car.fuel },
@@ -395,7 +369,6 @@ function CarCard({ car, index, visible, onSelect }: {
           ))}
         </div>
 
-        {/* ── THIS is the fix: onClick passes car to parent ── */}
         <button
           onClick={() => onSelect(car)}
           style={{
@@ -419,9 +392,6 @@ function CarCard({ car, index, visible, onSelect }: {
   );
 }
 
-/* ═══════════════════════════════════════════
-   CAR DETAIL VIEW
-═══════════════════════════════════════════ */
 function CarDetailView({ car, onBack }: { car: CarEntry; onBack: () => void }) {
   const [vis, setVis] = useState(false);
   useEffect(() => {
@@ -585,9 +555,6 @@ function CarDetailView({ car, onBack }: { car: CarEntry; onBack: () => void }) {
   );
 }
 
-/* ═══════════════════════════════════════════
-   COLLECTION  (main export)
-═══════════════════════════════════════════ */
 export default function Collection() {
   const [carType,  setCarType]  = useState("All");
   const [priceIdx, setPriceIdx] = useState(0);
